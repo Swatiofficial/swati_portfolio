@@ -98,11 +98,11 @@ export function Graphics() {
             <div className="mb-3 flex items-center gap-2">
               <Palette className="h-4 w-4 text-[#D7FF64]" aria-hidden="true" />
               <span className="text-xs font-mono uppercase tracking-widest text-[#D7FF64]">
-                Graphics
+                Creative Works
               </span>
             </div>
             <h2 className="text-3xl font-black uppercase tracking-tight text-white sm:text-4xl md:text-5xl">
-              Graphics
+              Creative Works
             </h2>
           </div>
 
