@@ -5,7 +5,6 @@ import { Navbar } from '@/components/Navbar';
 import { Hero } from '@/components/Hero';
 import { SelectedWork } from '@/components/SelectedWork';
 import { Graphics } from '@/components/Graphics';
-import { Showreel } from '@/components/Showreel';
 import { About } from '@/components/About';
 import { Resume } from '@/components/Resume';
 import { Services } from '@/components/Services';
@@ -53,9 +52,6 @@ export default function Home() {
 
       {/* Graphic design collections */}
       <Graphics />
-
-      {/* Official 60s Showreel Player */}
-      <Showreel />
 
       {/* Profile summary */}
       <About />

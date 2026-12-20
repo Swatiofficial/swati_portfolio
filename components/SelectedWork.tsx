@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { Project, CATEGORIES, PROJECTS, SECTION_COPY } from '@/data/projects';
+import { Project, CATEGORIES, PROJECTS, SECTION_COPY, SHOWREEL_CONFIG } from '@/data/projects';
 import { Play, Film, Sparkles, FolderOpen } from 'lucide-react';
 import { resolveThumbnail } from '@/lib/video';
 
@@ -20,6 +20,7 @@ interface VideoItem {
   title: string;
   thumbnailUrl: string;
   embedPath: string;
+  videoUrl?: string;
 }
 
 function isVideoFolder(value: unknown): value is VideoFolder {
@@ -72,10 +73,28 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
           throw new Error('The video folder response has an invalid format.');
         }
 
-        const folders = data.filter(isVideoFolder);
-        if (folders.length !== data.length) {
+        const parsedFolders = data.filter(isVideoFolder);
+        if (parsedFolders.length !== data.length) {
           throw new Error('The video folder response has an invalid format.');
         }
+
+        const folders = parsedFolders.map((folder) =>
+          folder.id === 'instagram'
+            ? {
+                ...folder,
+                videos: [
+                  {
+                    id: 'showreel',
+                    title: SHOWREEL_CONFIG.headline,
+                    thumbnailUrl: SHOWREEL_CONFIG.thumbnailUrl ?? '',
+                    embedPath: '',
+                    videoUrl: SHOWREEL_CONFIG.videoUrl,
+                  },
+                  ...folder.videos,
+                ],
+              }
+            : folder
+        );
 
         if (isMounted) {
           setVideoFolders(folders);
@@ -201,9 +220,9 @@ export function SelectedWork({ onSelectProject }: SelectedWorkProps) {
                               id: video.id,
                               title: video.title.replace(/\.[^.]+$/, ''),
                               category: selectedFolder.label,
-                              source: 'Google Drive',
-                              videoUrl: '',
-                              embedUrl: video.embedPath,
+                              source: video.videoUrl ? 'Showreel' : 'Google Drive',
+                              videoUrl: video.videoUrl ?? '',
+                              embedUrl: video.videoUrl ? undefined : video.embedPath,
                               description: `Video from ${selectedFolder.label}.`,
                               year: 'Portfolio',
                             })
